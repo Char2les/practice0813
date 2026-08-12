@@ -23,7 +23,10 @@ export default function HomePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#131313] text-[#e5e2e1]">
       <div className="mx-auto flex min-h-screen w-full max-w-[780px] flex-col">
-        <header className="flex items-center justify-between px-5 pt-4">
+        <header className="relative flex items-center justify-between px-5 pt-4">
+          <div className="absolute right-5 top-4 rounded-full border border-[#fcbc0c]/35 bg-[#1c1b1b]/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#fcbc0c] shadow-[0_4px_0_0_#0e0e0e]">
+            PREVIEW VERSION
+          </div>
           <button
             type="button"
             className="flex h-11 w-11 items-center justify-center rounded-full text-[#ffb59d] transition-transform active:translate-y-0.5"
@@ -122,6 +125,10 @@ export default function HomePage() {
               </div>
             </div>
           </section>
+
+          <p className="fixed bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#353535] bg-[#131313]/92 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-[#a98a80] shadow-[0_4px_0_0_#000000]">
+            This version is deployed from feature/preview-practice.
+          </p>
         </main>
       </div>
     </main>
