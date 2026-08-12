@@ -1,0 +1,267 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cannon Blast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#e1bfb5",
+                        "on-secondary-fixed-variant": "#474747",
+                        "primary": "#ffb59d",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#c8c6c6",
+                        "primary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#b6b5b4",
+                        "surface-variant": "#353535",
+                        "tertiary-fixed-dim": "#fcbc0c",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-highest": "#353535",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#fcbc0c",
+                        "tertiary-container": "#c49100",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#20201f",
+                        "tertiary-fixed": "#ffdea1",
+                        "surface-tint": "#ffb59d",
+                        "on-secondary": "#303030",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-primary-fixed": "#390c00",
+                        "on-primary-container": "#5f1900",
+                        "outline": "#a98a80",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#474747",
+                        "on-primary-fixed-variant": "#832600",
+                        "primary-container": "#ff6b35",
+                        "on-tertiary-container": "#412e00",
+                        "on-primary": "#5d1900",
+                        "on-tertiary-fixed": "#261900",
+                        "secondary-fixed": "#e4e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#ab3500",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#402d00",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed-dim": "#ffb59d",
+                        "surface-dim": "#131313",
+                        "outline-variant": "#594139"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-blast": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-blast-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-blast": ["84px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-blast-mobile": ["64px", { "lineHeight": "60px", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .cannon-blast-anim {
+            animation: blast 0.5s ease-out forwards;
+        }
+        @keyframes blast {
+            0% { transform: scale(0.5) translateY(50px); opacity: 0; }
+            50% { transform: scale(1.2) translateY(-20px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        .shake-anim {
+            animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+<style>
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        </style><style>
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        </style></head>
+<body class="bg-background dark:bg-background text-on-background font-body-md min-h-screen flex flex-col relative overflow-x-hidden" style="cursor: grabbing; user-select: none;">
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 w-full bg-background border-b-0 shadow-[0px_4px_0px_0px_rgba(0,0,0,0.3)] z-50">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<button class="text-primary hover:opacity-80 transition-opacity active:translate-y-1 transition-transform p-2 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">rocket_launch</span>
+</button>
+<h1 class="font-display-blast-mobile text-display-blast-mobile uppercase tracking-tighter text-primary text-center">CANNON BLAST</h1>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:translate-y-1 transition-transform p-2 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-24 pb-32 flex flex-col items-center justify-between max-w-7xl mx-auto w-full px-margin-mobile relative">
+<!-- Battle Stage Area -->
+<div class="flex-1 w-full flex flex-col items-center justify-center relative mt-lg">
+<!-- Result Area (Floating Number) -->
+<div class="absolute top-0 flex flex-col items-center opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="result-container">
+<div class="w-32 h-32 rounded-full bg-surface-container-high shadow-[0px_8px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center border-4 border-tertiary relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/30"></div>
+<span class="font-display-blast text-display-blast text-tertiary relative z-10" id="result-number">85</span>
+</div>
+<div class="mt-4 text-primary-container font-label-bold text-label-bold uppercase tracking-widest animate-pulse">BOOM!</div>
+</div>
+<!-- Cannon Graphic Container -->
+<div class="relative w-40 h-40 flex items-center justify-center mt-20" id="cannon-container"><div class="w-16 h-32 bg-surface-variant shadow-[0px_4px_0px_0px_#1a1a1a] rounded-t-3xl border-2 border-surface-bright transform rotate-[15deg] origin-bottom relative z-10"><div class="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-5 bg-surface-container-lowest rounded-full"></div><div class="absolute top-8 w-full h-2 bg-primary/20"></div><div class="absolute top-16 w-full h-2 bg-primary/20"></div></div><div class="absolute bottom-0 w-24 h-12 bg-surface-container shadow-[0px_6px_0px_0px_#000000] rounded-t-xl z-20 flex items-center justify-center border-t-2 border-surface-bright"><div class="w-6 h-6 rounded-full bg-tertiary-fixed shadow-[inset_0px_-2px_0px_0px_#c49100]"></div></div><div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none hidden" id="sparks"><div class="absolute top-10 left-10 w-2 h-2 bg-tertiary rounded-full animate-ping"></div><div class="absolute top-5 right-12 w-3 h-3 bg-primary rounded-full animate-ping" style="animation-delay: 0.1s"></div><div class="absolute top-16 left-20 w-1.5 h-1.5 bg-tertiary rounded-full animate-ping" style="animation-delay: 0.2s"></div></div></div>
+<!-- Input Ranges -->
+<div class="mt-xl flex items-center gap-md bg-surface-container-low p-sm rounded-xl shadow-[0px_4px_0px_0px_#0e0e0e] border border-surface-variant w-full max-w-sm">
+<div class="flex flex-col items-center w-full">
+<span class="font-label-bold text-label-bold text-on-surface-variant mb-xs">MIN</span>
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 rounded-full bg-surface-variant text-primary flex items-center justify-center hover:bg-surface-bright transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+<span class="font-headline-md text-headline-md text-on-surface w-12 text-center">1</span>
+<button class="w-8 h-8 rounded-full bg-surface-variant text-primary flex items-center justify-center hover:bg-surface-bright transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>
+</div>
+</div>
+<div class="w-px h-12 bg-surface-variant"></div>
+<div class="flex flex-col items-center w-full">
+<span class="font-label-bold text-label-bold text-on-surface-variant mb-xs">MAX</span>
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 rounded-full bg-surface-variant text-primary flex items-center justify-center hover:bg-surface-bright transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>
+<span class="font-headline-md text-headline-md text-on-surface w-12 text-center">100</span>
+<button class="w-8 h-8 rounded-full bg-surface-variant text-primary flex items-center justify-center hover:bg-surface-bright transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Controls Area -->
+<div class="fixed bottom-0 left-0 w-full z-40 bg-gradient-to-t from-background via-background to-transparent pb-6 pt-12 px-margin-mobile flex flex-col items-center">
+<!-- FIRE Button -->
+<button class="w-32 h-32 rounded-full bg-primary-container shadow-[0px_8px_0px_0px_#832600] flex flex-col items-center justify-center text-on-primary-container active:translate-y-2 active:shadow-[0px_0px_0px_0px_#832600] transition-all duration-100 hover:brightness-110 mb-8 border-4 border-[#ff8c61]" id="fire-btn">
+<span class="material-symbols-outlined text-4xl mb-1" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="font-headline-md text-headline-md tracking-widest">FIRE</span>
+</button>
+<!-- History List (Horizontal) -->
+<div class="w-full max-w-md overflow-x-auto pb-4 hide-scrollbar flex items-center gap-sm px-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-high border border-surface-variant flex items-center justify-center opacity-50">
+<span class="font-label-bold text-label-bold text-tertiary">42</span>
+</div>
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-high border border-surface-variant flex items-center justify-center opacity-60">
+<span class="font-label-bold text-label-bold text-tertiary">7</span>
+</div>
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-high border border-surface-variant flex items-center justify-center opacity-80">
+<span class="font-label-bold text-label-bold text-tertiary">99</span>
+</div>
+<!-- More slots to hint at history -->
+<div class="flex-shrink-0 w-10 h-10 rounded-full border border-dashed border-surface-variant flex items-center justify-center opacity-30">
+</div>
+<div class="flex-shrink-0 w-10 h-10 rounded-full border border-dashed border-surface-variant flex items-center justify-center opacity-30">
+</div>
+</div>
+</div>
+<!-- BottomNavBar (from JSON) - Suppressed as this is a highly interactive, focused single-screen app (Launch zone), but leaving structure commented out or adapted if needed based on rules. Actually, rule says "suppress navigation to prioritize content canvas" for task-focused. Since it's a generator, we suppress BottomNavBar to focus on FIRE button. -->
+<script>
+        document.getElementById('fire-btn').addEventListener('click', function() {
+            const resultContainer = document.getElementById('result-container');
+            const resultNumber = document.getElementById('result-number');
+            const cannonContainer = document.getElementById('cannon-container');
+            const sparks = document.getElementById('sparks');
+            
+            // Random number generation
+            const randomNum = Math.floor(Math.random() * 100) + 1;
+            
+            // Reset animations
+            resultContainer.classList.remove('cannon-blast-anim');
+            resultContainer.classList.remove('opacity-100');
+            resultContainer.classList.add('opacity-0');
+            cannonContainer.classList.remove('shake-anim');
+            sparks.classList.add('hidden');
+            
+            // Trigger reflow
+            void resultContainer.offsetWidth;
+            
+            // Apply animations
+            setTimeout(() => {
+                resultNumber.textContent = randomNum;
+                cannonContainer.classList.add('shake-anim');
+                sparks.classList.remove('hidden');
+                
+                resultContainer.classList.remove('opacity-0');
+                resultContainer.classList.add('opacity-100');
+                resultContainer.classList.add('cannon-blast-anim');
+            }, 100);
+            
+            // Clean up sparks after a bit
+            setTimeout(() => {
+                sparks.classList.add('hidden');
+            }, 600);
+        });
+        
+        // Hide scrollbar CSS for history list
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+
+</body></html>
